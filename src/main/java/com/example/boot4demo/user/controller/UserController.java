@@ -6,6 +6,8 @@ import com.example.boot4demo.user.repository.UserRepository;
 import com.example.boot4demo.user.service.UserService;
 import com.example.boot4demo.user.vo.UserResponse;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
     private UserService userService;
+    private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
     public UserController(UserService userService) {
         this.userService = userService;
@@ -24,6 +27,8 @@ public class UserController {
 
     @PostMapping
     public ApiResponse<UserResponse> post(@Valid @RequestBody UserRegisterRequest request) {
+
+        logger.info("controller register info username={}", request.getUsername());
 
         UserResponse registered = userService.register(request);
 
