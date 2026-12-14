@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: boot4demo
+
+  datasource:
+    url: jdbc:h2:mem:boot4demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    dbcp2:
+      driver-class-name: org.h2.Driver
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,loggers
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.boot4demo: info
+    org.hibernate.sql: debug
+
+
