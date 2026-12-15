@@ -6,8 +6,7 @@ spring:
     url: jdbc:h2:mem:boot4demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE
     username: sa
     password:
-    dbcp2:
-      driver-class-name: org.h2.Driver
+    driver-class-name: org.h2.Driver
 
   h2:
     console:
@@ -21,6 +20,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+    open-in-view: false
 
 
 management:
@@ -34,7 +34,7 @@ management:
 
 logging:
   level:
-    com.example.boot4demo: info
+    com.example.boot4demo: debug
     org.hibernate.sql: debug
 
 
